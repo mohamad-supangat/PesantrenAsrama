@@ -1,6 +1,6 @@
 <?php
 
-namespace HantamKoding\Pesantren\Database\Seeders;
+namespace HantamKoding\PesantrenAsrama\Database\Seeders;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
