@@ -123,16 +123,6 @@ const columns = ref([
     },
 
     {
-        name: 'end_date',
-        required: true,
-        label: 'Tgl. Selsai',
-        field: 'end_date',
-        format: (x) => moment(x).format('LL'),
-        align: 'left',
-        sortable: true,
-    },
-
-    {
         name: 'actions',
         label: 'Aksi',
         field: '',
