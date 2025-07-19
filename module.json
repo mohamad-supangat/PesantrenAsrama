@@ -1,0 +1,23 @@
+{
+    "name": "PesantrenAsrama",
+    "alias": "pesantren_asrama",
+    "description": "Module aktivitas kegiatan pesantren: contoh: pesantren ramadhan",
+    "keywords": [],
+    "priority": 0,
+    "providers": ["HantamKoding\\PesantrenAsrama\\Providers\\PesantrenAsramaServiceProvider"],
+    "aliases": {},
+    "files": [],
+    "requires": ["Industry"],
+
+    "apps": [
+        {
+            "title": "Pesantren",
+            "guards": ["teacher"],
+            "icon": "mdi-mosque-outline",
+            "color": "grey-1",
+            "iconColor": "light-green-7",
+            "route": "pesantren_asrama.teacher.dashboard",
+            "permissions": ["show pesantren asrama"]
+        }
+    ]
+}

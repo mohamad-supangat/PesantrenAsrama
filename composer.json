@@ -1,0 +1,21 @@
+{
+    "name": "hantamkoding/pesantren",
+    "description": "",
+    "authors": [
+        {
+            "name": "Mohamad Supangat",
+            "email": "hantamkoding@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "HantamKoding\\Pesantren\\": ""
+        }
+    }
+}

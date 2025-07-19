@@ -1,0 +1,86 @@
+body {
+    font-family: Georgia, Times, Times New Roman, serif;
+}
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+img {
+    width: 100%;
+}
+
+.sheet {
+    padding: 15px;
+}
+
+.card {
+    padding: 10px;
+    border: 1px solid #111;
+}
+
+table {
+    width: 100%;
+}
+
+table.table-color td {
+    padding: 3px 0px;
+}
+
+@media print {
+    .no-print,
+    .no-print * {
+        display: none !important;
+    }
+}
+
+table.table-color {
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9em;
+    font-family: sans-serif;
+}
+
+table.table-color thead tr {
+    background-color: #333;
+    color: #ffffff;
+    text-align: left;
+}
+
+table.table-color th,
+table.table-color td {
+    padding: 5px 10px;
+    vertical-align: top;
+}
+
+table.table-color tbody tr {
+    /* border-bottom: 1px solid #dddddd; */
+}
+
+table.table-color tbody tr:nth-of-type(even) {
+    /* background-color: #f3f3f3; */
+    background-color: rgba(240, 240, 240, 0.5);
+}
+
+table.table-color tbody tr:last-of-type {
+    /* border-bottom: 2px solid #333; */
+}
+
+.btn {
+    padding: 5px 10px;
+    background: #333;
+    color: #fff;
+    margin: 2px;
+    border: none;
+}
+
+table.table-data td {
+    padding: 3px 0px;
+}
+
+figure table td {
+    width: 60%;
+}
