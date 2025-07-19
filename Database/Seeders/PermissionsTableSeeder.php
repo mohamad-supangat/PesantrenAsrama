@@ -32,6 +32,11 @@ class PermissionsTableSeeder extends Seeder
                         'name'        => 'manage pesantren asrama',
                         'description' => 'Mengelola Asrama',
                     ],
+
+                    [
+                        'name'        => 'manage student asrama',
+                        'description' => 'Mengelola Asrama Siswa',
+                    ],
                 ],
             ],
         ];

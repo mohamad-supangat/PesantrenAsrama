@@ -5,7 +5,7 @@ Layout
         :columns="columns",
         :customTd="['teacher']",
         ref="datatable",
-        append="",
+        append="total_students",
         include="teacher"
     )
         template(v-slot:top-left)
@@ -120,6 +120,15 @@ const columns = ref([
         format: (y, x) => (x.teacher ? x.teacher.name : '-'),
         align: 'left',
         sortable: true,
+    },
+
+    {
+        name: 'total_students',
+        field: 'total_students',
+        required: true,
+        label: __('Total Siswa'),
+        align: 'left',
+        sortable: false,
     },
 
     {

@@ -24,4 +24,14 @@ class Asrama extends Model
     {
         return $this->belongsTo(Teacher::class, 'teacher_id');
     }
+
+    public function students()
+    {
+        return $this->hasMany(Student::class, 'details->asrama->id');
+    }
+
+    public function getTotalStudentsAttribute()
+    {
+        return $this->students()->count();
+    }
 }

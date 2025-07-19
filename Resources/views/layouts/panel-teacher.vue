@@ -18,20 +18,13 @@ const menuItems = ref([
             {
                 name: 'Data Siswa',
                 icon: 'mdi-school-outline',
-                route: 'students.teacher.dashboard',
-                permissions: ['show student', 'manage school major', 'manage school class'],
-            },
-
-            {
-                name: 'Data Admin / Guru',
-                icon: 'mdi-account-tie-outline',
-                route: 'teachers.index',
-                permissions: ['show teacher'],
+                route: 'pesantren_asrama.teacher.student.list',
+                permissions: ['manage student asrama'],
             },
 
             {
                 name: 'Daftar Asrama',
-                icon: 'mdi-account-tie-outline',
+                icon: 'mdi-mosque-outline',
                 route: 'pesantren_asrama.teacher.asrama.list',
                 permissions: ['manage pesantren asrama'],
             },

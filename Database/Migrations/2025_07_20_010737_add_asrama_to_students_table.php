@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -13,8 +12,8 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('pesantren_attendences', function (Blueprint $table) {
-            $table->boolean('menstruation')->default(false);
+        Schema::table('students', function (Blueprint $table) {
+            $table->foreignUuid('asrama_id')->nullable()->constrained('asrama');
         });
     }
 
@@ -25,8 +24,9 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('pesantren_attendences', function (Blueprint $table) {
-            $table->dropColumn('menstruation');
+        Schema::table('students', function (Blueprint $table) {
+            $table->dropForeign(['asrama_id']);
+            $table->dropColumn('asrama_id');
         });
     }
 };

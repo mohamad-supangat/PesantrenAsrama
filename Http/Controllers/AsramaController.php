@@ -46,6 +46,7 @@ class AsramaController extends Controller
     public function show($id)
     {
         $item = Asrama::findOrFail($id);
+        $item->load('teacher');
 
         return response()->json($item);
     }

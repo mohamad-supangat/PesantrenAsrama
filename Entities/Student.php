@@ -1,29 +1,34 @@
 <?php
 
-namespace HantamKoding\Pesantren\Entities;
+namespace HantamKoding\PesantrenAsrama\Entities;
 
 use HantamKoding\Student\Entities\Student as EntitiesStudent;
 
 class Student extends EntitiesStudent
 {
-    public function pesantrens()
+    public function __construct(array $attributes = [])
     {
-        return $this->hasMany(Pesantren::class, 'student_id', 'id');
+        parent::__construct($attributes);
+
+        $this->mergeFillable([
+            'asrama_id',
+        ]);
     }
 
-    public function getCurrentPesantrenAttribute()
+    public function asrama()
     {
-        $pesantren = $this->pesantrens()->whereNotIn('state', [
-            'done',
-        ])
-            ->orderBy('created_at', 'DESC')
-            ->with(['class', 'student', 'schedule', 'major'])
-            ->first();
+        return $this->belongsTo(Asrama::class, 'details->asrama->id');
+    }
 
-        if ($pesantren != null) {
-            $pesantren = $pesantren->setAppends(['last_journal_confirmed', 'schedule_text']);
-        }
+    /* filter asrama_ids */
+    public function scopeAsramaIds($query)
+    {
+        $asrama_ids = array_slice(func_get_args(), 1);
 
-        return $pesantren;
+        return $query->where(
+            function ($query) use ($asrama_ids) {
+                $query->whereIn('details->asrama->id', $asrama_ids);
+            },
+        );
     }
 }
