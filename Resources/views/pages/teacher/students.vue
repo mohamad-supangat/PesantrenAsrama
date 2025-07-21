@@ -97,7 +97,7 @@ Layout
                     color="primary",
                     flat,
                     icon="mdi-book-open-variant-outline",
-                    :href="$route('students.show', { id: props.row.id })",
+                    @click="showBukuIndukSiswa(props.row)",
                     target="_blank"
                 )
                     q-tooltip {{ __('Detail Siswa') }}
@@ -121,12 +121,20 @@ import SelectAsrama from '../../components/select-asrama.vue';
 import SelectSchool from '@School/views/components/select-school.vue';
 import AssignAsramaDialog from '../../components/dialog/student/assign-asrama.vue';
 
+import FormShowStudent from '@Student/views/components/dialogs/form.vue';
+
 import { Dialog } from 'quasar';
 import { moment, api, toast, hasMultiSchools } from '@/scripts';
 
 const props = defineProps({});
 
 const datatable = ref(null);
+
+const filterStatusOptions = [
+    { label: __('Aktif'), value: 'active' },
+    { label: __('Mutasi'), value: 'mutation' },
+    { label: __('Alumni'), value: 'graduated' },
+];
 
 const filterStatus = ref('active');
 
@@ -144,6 +152,17 @@ const filterCompute = computed(() => {
         ...statusFilter,
     };
 });
+
+function showBukuIndukSiswa(row) {
+    Dialog.create({
+        component: FormShowStudent,
+        componentProps: {
+            student: row,
+        },
+    }).onOk(() => {
+        datatable.value.refresh();
+    });
+}
 
 function editAsrama(row) {
     Dialog.create({
