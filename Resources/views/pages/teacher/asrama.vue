@@ -91,7 +91,7 @@ function deleteData(row) {
         persistent: true,
     }).onOk(() => {
         api.delete(
-            route('pesantren.schedule.force_delete', {
+            route('pesantren_asrama.asrama.force_delete', {
                 id: row.id,
             }),
         ).then((d) => {

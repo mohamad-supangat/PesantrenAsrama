@@ -119,7 +119,7 @@ class AsramaController extends Controller
         $item = Asrama::find($id);
 
         try {
-            $item->forceDelete();
+            $item->delete();
 
             return SpHelper::response(true, $text);
         } catch (\Exception $e) {

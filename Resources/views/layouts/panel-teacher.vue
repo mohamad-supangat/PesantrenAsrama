@@ -12,23 +12,17 @@ const menuItems = ref([
         route: 'pesantren.teacher.dashboard',
     },
     {
-        name: 'Master Data',
-        icon: 'mdi-database',
-        child: [
-            {
-                name: 'Data Siswa',
-                icon: 'mdi-school-outline',
-                route: 'pesantren_asrama.teacher.student.list',
-                permissions: ['manage student asrama'],
-            },
+        name: 'Data Siswa',
+        icon: 'mdi-school-outline',
+        route: 'pesantren_asrama.teacher.student.list',
+        permissions: ['manage student asrama'],
+    },
 
-            {
-                name: 'Daftar Asrama',
-                icon: 'mdi-mosque-outline',
-                route: 'pesantren_asrama.teacher.asrama.list',
-                permissions: ['manage pesantren asrama'],
-            },
-        ],
+    {
+        name: 'Daftar Asrama',
+        icon: 'mdi-mosque-outline',
+        route: 'pesantren_asrama.teacher.asrama.list',
+        permissions: ['manage pesantren asrama'],
     },
 ]);
 </script>
