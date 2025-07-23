@@ -103,6 +103,7 @@ Layout
                     q-tooltip {{ __('Detail Siswa') }}
 
                 q-btn(
+                    v-if="$can('assign student asrama')",
                     round,
                     dense,
                     color="secondary",

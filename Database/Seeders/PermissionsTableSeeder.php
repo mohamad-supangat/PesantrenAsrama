@@ -24,23 +24,23 @@ class PermissionsTableSeeder extends Seeder
                 'name'        => 'Pesantren',
                 'permissions' => [
                     [
-                        'name'        => 'show pesantren asrama',
-                        'description' => 'Melihat Data / Menu Asrama',
-                    ],
-
-                    [
                         'name'        => 'manage pesantren asrama',
                         'description' => 'Mengelola Data Asrama',
                     ],
 
                     [
-                        'name'        => 'manage student asrama',
-                        'description' => 'Mengelola Asrama Siswa',
+                        'name'        => 'show student asrama',
+                        'description' => 'Melihat data Asrama Siswa',
                     ],
 
                     [
-                        'name'        => 'manage student asrama only accommodated',
-                        'description' => 'Mengelola Asrama Siswa Hanya Asrama Yang di tampung',
+                        'name'        => 'show student asrama only accommodated',
+                        'description' => 'Melihat data Asrama Siswa (Hanya Asrama Yang di tampung)',
+                    ],
+
+                    [
+                        'name'        => 'assign student asrama',
+                        'description' => 'Mengganti Data Asrama Siswa',
                     ],
                 ],
             ],

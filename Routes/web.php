@@ -32,7 +32,7 @@ Route::group(
                 Route::inertia('asrama/list', 'Pesantren::teacher.asrama')
                     ->name('asrama.list')->middleware('can:manage pesantren asrama');
                 Route::inertia('student/list', 'Pesantren::teacher.students')
-                    ->name('student.list')->middleware('can:manage student asrama');
+                    ->name('student.list')->middleware('permission:show student asrama|show student asrama only accommodated');
             }
         );
 
@@ -57,7 +57,7 @@ Route::group(
             ],
             function () {
                 Route::get('datatable', [StudentController::class, 'datatable'])->name('datatable');
-                Route::post('assign/asrama', [StudentController::class, 'assignAsrama'])->name('assign_asrama')->middleware('can:manage student asrama');
+                Route::post('assign/asrama', [StudentController::class, 'assignAsrama'])->name('assign_asrama')->middleware('can:assign student asrama');
             }
         );
     }

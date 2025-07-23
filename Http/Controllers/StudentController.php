@@ -20,7 +20,7 @@ class StudentController extends Controller
     public function datatable(Request $request)
     {
         return SpHelper::generateTable(
-            QueryBuilder::for(Student::query()->onlyHomeroom())
+            QueryBuilder::for(Student::query()->onlyHomeroom()->onlyAccomodated())
                 ->allowedIncludes(['classes', 'major', 'class', 'school', 'asrama'])
                 ->allowedFilters(
                     [

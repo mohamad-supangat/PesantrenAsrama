@@ -31,4 +31,18 @@ class Student extends EntitiesStudent
             },
         );
     }
+
+    public function scopeOnlyAccomodated($query)
+    {
+        $teacher = Teacher::with('asramas')->find(auth()->id());
+
+        return $query->when(
+            hasPermissions(['show student asrama only accommodated']),
+            fn ($query) => $query
+                ->whereHas(
+                    'asrama',
+                    fn ($asrama) => $asrama->whereIn('id', $teacher->asramas->pluck('id'))
+                )
+        );
+    }
 }

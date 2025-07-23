@@ -17,7 +17,7 @@
             "color": "grey-1",
             "iconColor": "light-green-7",
             "route": "pesantren_asrama.teacher.dashboard",
-            "permissions": ["show pesantren asrama"]
+            "permissions": ["show pesantren asrama", "show student asrama only accommodated"]
         }
     ]
 }

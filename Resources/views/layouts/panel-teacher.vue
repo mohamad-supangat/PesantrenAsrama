@@ -15,7 +15,7 @@ const menuItems = ref([
         name: 'Data Siswa',
         icon: 'mdi-school-outline',
         route: 'pesantren_asrama.teacher.student.list',
-        permissions: ['manage student asrama'],
+        permissions: ['show student asrama', 'show student asrama only accommodated'],
     },
 
     {
