@@ -185,7 +185,7 @@ const columns = [
         sortable: false,
     },
 
-    ...(!hasMultiSchools
+    ...(!hasMultiSchools.value
         ? []
         : [
               {
