@@ -13,26 +13,10 @@ Layout
         template(v-slot:action="{ props }")
             q-btn(@click="showData(props.row)", round, dense, flat, icon="mdi-eye", color="primary")
                 q-tooltip Lihat Detail
-            q-btn(
-                @click="updateData(props.row)",
-                round,
-                dense,
-                flat,
-                icon="mdi-pencil",
-                color="secondary",
-                v-if="$can('manage industry')"
-            )
-                q-tooltip Ubah Data
-            q-btn(
-                @click="deleteData(props.row)",
-                round,
-                dense,
-                color="negative",
-                flat,
-                icon="mdi-trash-can-outline",
-                v-if="$can('manage industry')"
-            )
-                q-tooltip Hapus
+            q-btn(@click="updateData(props.row)", round, dense, flat, icon="mdi-pencil", color="secondary")
+                q-tooltip {{ __('Edit Asrama') }}
+            q-btn(@click="deleteData(props.row)", round, dense, color="negative", flat, icon="mdi-trash-can-outline")
+                q-tooltip {{ __('Hapus Asrama') }}
 </template>
 <script setup>
 import Layout from '../../layouts/panel-teacher.vue';
