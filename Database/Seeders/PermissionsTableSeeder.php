@@ -42,6 +42,29 @@ class PermissionsTableSeeder extends Seeder
                         'name'        => 'assign student asrama',
                         'description' => 'Mengganti Data Asrama Siswa',
                     ],
+
+                    [
+                        'name'        => 'melihat kegiatan pesantren',
+                        'description' => 'Melihat Kegiatan Pesantren',
+                    ],
+                    [
+                        'name'        => 'mengelola kegiatan pesantren',
+                        'description' => 'Mengelola Kegiatan Pesantren',
+                    ],
+
+                    [
+                        'name'        => 'melihat mengelola kegiatan pesantren sendiri',
+                        'description' => 'Melihat / Mengelola Kegiatan Pesantren [Milik Sendiri]',
+                    ],
+
+                    [
+                        'name'        => 'melihat absensi kegiatan pesantren',
+                        'description' => 'Melihat absensi kegiatan pesantren',
+                    ],
+                    [
+                        'name'        => 'menginput absensi kegiatan pesantren',
+                        'description' => 'Menginput absensi kegiatan pesantren',
+                    ],
                 ],
             ],
         ];
