@@ -60,5 +60,22 @@ Route::group(
                 Route::post('assign/asrama', [StudentController::class, 'assignAsrama'])->name('assign_asrama')->middleware('can:assign student asrama');
             }
         );
+
+
+
+        Route::group(
+            [
+                'prefix' => 'kegiatan',
+                'as'     => 'kegiatan.',
+            ],
+            function () {
+                Route::get('datatable', [AsramaController::class, 'datatable'])->name('datatable');
+                Route::get('show/{id}', [AsramaController::class, 'show'])->name('show');
+                Route::post('action', [AsramaController::class, 'action'])->name('action')->middleware('can:manage pesantren asrama');
+                Route::post('update/{id}', [AsramaController::class, 'update'])->name('update')->middleware('can:manage pesantren asrama');
+                Route::delete('force_delete/{id}', [AsramaController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
+            }
+        );
+
     }
 );
