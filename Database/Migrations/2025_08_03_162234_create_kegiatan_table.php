@@ -14,9 +14,12 @@ return new class extends Migration {
     {
         Schema::create('pesantren_asrama_kegiatan', function (Blueprint $table) {
             $table->uuid('id')->primary()->unique();
-            $table->string('name');
-            $table->date('start_date');
-            $table->date('end_date');
+            $table->string('nama');
+            $table->boolean('semua_asrama')->default(false);
+            $table->json('asrama')->default('[]');
+            $table->date('tanggal_mulai');
+            $table->date('tanggal_selesai');
+            $table->text('keterangan');
 
             $table->actors(false);
             $table->timestamps();

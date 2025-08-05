@@ -24,5 +24,12 @@ const menuItems = ref([
         route: 'pesantren_asrama.teacher.asrama.list',
         permissions: ['manage pesantren asrama'],
     },
+
+    {
+        name: 'Daftar Kegiatan',
+        icon: 'mdi-calendar-text-outline',
+        route: 'pesantren_asrama.teacher.kegiatan.list',
+        permissions: ['melihat kegiatan pesantren'],
+    },
 ]);
 </script>

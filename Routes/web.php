@@ -12,6 +12,7 @@
 */
 
 use HantamKoding\PesantrenAsrama\Http\Controllers\AsramaController;
+use HantamKoding\PesantrenAsrama\Http\Controllers\KegiatanController;
 use HantamKoding\PesantrenAsrama\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,9 @@ Route::group(
                     ->name('asrama.list')->middleware('can:manage pesantren asrama');
                 Route::inertia('student/list', 'Pesantren::teacher.students')
                     ->name('student.list')->middleware('permission:show student asrama|show student asrama only accommodated');
+
+                Route::inertia('kegiatan/list', 'Pesantren::teacher.kegiatan')
+                    ->name('kegiatan.list')->middleware('can:melihat kegiatan pesantren');
             }
         );
 
@@ -61,21 +65,18 @@ Route::group(
             }
         );
 
-
-
         Route::group(
             [
                 'prefix' => 'kegiatan',
                 'as'     => 'kegiatan.',
             ],
             function () {
-                Route::get('datatable', [AsramaController::class, 'datatable'])->name('datatable');
-                Route::get('show/{id}', [AsramaController::class, 'show'])->name('show');
-                Route::post('action', [AsramaController::class, 'action'])->name('action')->middleware('can:manage pesantren asrama');
-                Route::post('update/{id}', [AsramaController::class, 'update'])->name('update')->middleware('can:manage pesantren asrama');
-                Route::delete('force_delete/{id}', [AsramaController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
+                Route::get('datatable', [KegiatanController::class, 'datatable'])->name('datatable');
+                Route::get('show/{id}', [KegiatanController::class, 'show'])->name('show');
+                Route::post('action', [KegiatanController::class, 'action'])->name('action')->middleware('can:manage pesantren asrama');
+                Route::post('update/{id}', [KegiatanController::class, 'update'])->name('update')->middleware('can:manage pesantren asrama');
+                Route::delete('force_delete/{id}', [KegiatanController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
             }
         );
-
     }
 );
