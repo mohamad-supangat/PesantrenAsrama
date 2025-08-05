@@ -61,11 +61,11 @@ class KegiatanController extends Controller
         }
     }
 
-    public function forceDelete(KegiatanController $pesantrenasrama)
+    public function forceDelete(Kegiatan $kegiatan)
     {
         $text = 'Menghapus data';
         try {
-            $pesantrenasrama->forceDelete();
+            $kegiatan->delete();
 
             return SpHelper::response(true, $text);
         } catch (\Exception $e) {

@@ -70,7 +70,7 @@ function updateData(row) {
 function deleteData(row) {
     $q.dialog({
         title: 'Lanjutkan',
-        message: `Apakah kamu yakin akan menghapus data ${row.name}??`,
+        message: `Apakah kamu yakin akan menghapus data ${row.nama}??`,
         ok: {
             label: 'Lanjutkan',
             color: 'negative',
@@ -80,7 +80,7 @@ function deleteData(row) {
         persistent: true,
     }).onOk(() => {
         api.delete(
-            route('pesantren_asrama.asrama.force_delete', {
+            route('pesantren_asrama.kegiatan.force_delete', {
                 id: row.id,
             }),
         ).then((d) => {

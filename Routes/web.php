@@ -75,7 +75,7 @@ Route::group(
                 Route::get('show/{id}', [KegiatanController::class, 'show'])->name('show');
                 Route::post('action', [KegiatanController::class, 'action'])->name('action')->middleware('can:manage pesantren asrama');
                 Route::post('update/{id}', [KegiatanController::class, 'update'])->name('update')->middleware('can:manage pesantren asrama');
-                Route::delete('force_delete/{id}', [KegiatanController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
+                Route::delete('force_delete/{kegiatan}', [KegiatanController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
             }
         );
     }
