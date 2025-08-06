@@ -34,9 +34,16 @@ Route::group(
                     ->name('asrama.list')->middleware('can:manage pesantren asrama');
                 Route::inertia('student/list', 'Pesantren::teacher.students')
                     ->name('student.list')->middleware('permission:show student asrama|show student asrama only accommodated');
-
                 Route::inertia('kegiatan/list', 'Pesantren::teacher.kegiatan')
                     ->name('kegiatan.list')->middleware('can:melihat kegiatan pesantren');
+
+                Route::inertia('absensi/list', 'Pesantren::teacher.absensi')
+                    ->name('absensi.list')->middleware('can:melihat absensi kegiatan pesantren');
+
+                Route::inertia('kegiatan/absensi', 'Pesantren::teacher.kegiatan-absensi')
+                    ->name('kegiatan.absensi')->middleware('can:melihat absensi kegiatan pesantren');
+                Route::inertia('kegiatan/input-absensi', 'Pesantren::teacher.kegiatan-absensi-input')
+                    ->name('kegiatan.input-absensi')->middleware('can:menginput absensi kegiatan pesantren');
             }
         );
 
@@ -73,8 +80,25 @@ Route::group(
             function () {
                 Route::get('datatable', [KegiatanController::class, 'datatable'])->name('datatable');
                 Route::get('show/{id}', [KegiatanController::class, 'show'])->name('show');
-                Route::post('action', [KegiatanController::class, 'action'])->name('action')->middleware('can:manage pesantren asrama');
-                Route::post('update/{id}', [KegiatanController::class, 'update'])->name('update')->middleware('can:manage pesantren asrama');
+                Route::post('action', [KegiatanController::class, 'action'])->name('action')->middleware('can:mengelola kegiatan pesantren');
+                Route::post('update/{id}', [KegiatanController::class, 'update'])->name('update')->middleware('can:mengelola kegiatan pesantren');
+                Route::delete('force_delete/{kegiatan}', [KegiatanController::class, 'forceDelete'])->name('force_delete')->middleware('can:mengelola kegiatan pesantren');
+
+                Route::get('absensi/data', [KegiatanController::class, 'dataAbsensi'])->name('absensi.data');
+                Route::post('absensi/input', [KegiatanController::class, 'inputAbsensi'])->name('absensi.input')->middleware('can:menginput absensi kegiatan pesantren');
+            }
+        );
+
+        Route::group(
+            [
+                'prefix' => 'absensi',
+                'as'     => 'absensi.',
+            ],
+            function () {
+                Route::get('datatable', [KegiatanController::class, 'datatable'])->name('datatable');
+                Route::get('show/{id}', [KegiatanController::class, 'show'])->name('show');
+                Route::post('action', [KegiatanController::class, 'action'])->name('action')->middleware('can:menginput absensi kegiatan pesantren');
+                Route::post('update/{id}', [KegiatanController::class, 'update'])->name('update')->middleware('can:menginput absensi kegiatan pesantren');
                 Route::delete('force_delete/{kegiatan}', [KegiatanController::class, 'forceDelete'])->name('force_delete')->middleware('can:manage pesantren asrama');
             }
         );

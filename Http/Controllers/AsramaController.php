@@ -26,7 +26,9 @@ class AsramaController extends Controller
         $model = QueryBuilder::for(Asrama::query())
             ->allowedIncludes('teacher')
             ->allowedFilters(
-                []
+                [
+                    'id',
+                ]
             );
 
         return SpHelper::generateTable(

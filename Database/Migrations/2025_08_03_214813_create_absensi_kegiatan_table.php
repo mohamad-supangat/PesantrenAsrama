@@ -16,8 +16,12 @@ return new class extends Migration {
             $table->uuid('id')->primary()->unique();
             $table->foreignUuid('student_id')->constrained('students');
             $table->date('date');
-            $table->string('status');
+            $table->string('absensi');
+            $table->text('keterangan')->nullable();
+
             $table->foreignUuid('kegiatan_id')->constrained('pesantren_asrama_kegiatan');
+            $table->actors(false);
+
             $table->timestamps();
             $table->softDeletes();
         });

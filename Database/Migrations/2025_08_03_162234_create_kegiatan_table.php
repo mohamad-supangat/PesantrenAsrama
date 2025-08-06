@@ -19,7 +19,7 @@ return new class extends Migration {
             $table->json('asrama')->default('[]');
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
-            $table->text('keterangan');
+            $table->text('keterangan')->nullable();
 
             $table->actors(false);
             $table->timestamps();

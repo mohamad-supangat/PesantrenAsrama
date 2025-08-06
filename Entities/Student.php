@@ -45,4 +45,9 @@ class Student extends EntitiesStudent
                 )
         );
     }
+
+    public function absensiKegiatan()
+    {
+        return $this->hasMany(AbsensiKegiatan::class, 'student_id');
+    }
 }

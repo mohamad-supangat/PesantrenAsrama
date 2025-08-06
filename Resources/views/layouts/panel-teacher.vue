@@ -31,5 +31,24 @@ const menuItems = ref([
         route: 'pesantren_asrama.teacher.kegiatan.list',
         permissions: ['melihat kegiatan pesantren'],
     },
+    {
+        name: 'Input Absensi Kegiatan',
+        icon: 'mdi-calendar-check-outline',
+        route: 'pesantren_asrama.teacher.kegiatan.input-absensi',
+        permissions: ['menginput absensi kegiatan pesantren'],
+    },
+    {
+        name: 'Riwayat Absensi Santri',
+        icon: 'mdi-calendar-check-outline',
+        route: 'pesantren_asrama.teacher.absensi.list',
+        permissions: ['melihat absensi kegiatan pesantren'],
+    },
+
+    {
+        name: 'Lihat Absensi Kegiatan',
+        icon: 'mdi-calendar-check-outline',
+        route: 'pesantren_asrama.teacher.kegiatan.absensi',
+        permissions: ['melihat absensi kegiatan pesantren'],
+    },
 ]);
 </script>
